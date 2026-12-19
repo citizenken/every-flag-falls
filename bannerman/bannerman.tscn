@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c32tr0l8rgyvn"]
+
+[ext_resource type="Script" uid="uid://bx6q1xsm5710a" path="res://bannerman/character_body_2d.gd" id="1_fhmbo"]
+[ext_resource type="Texture2D" uid="uid://xmq4fiknvsxw" path="res://icon.svg" id="2_k4m3q"]
+
+[node name="Bannerman" type="CharacterBody2D" unique_id=564661989]
+script = ExtResource("1_fhmbo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1682776373]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_k4m3q")
