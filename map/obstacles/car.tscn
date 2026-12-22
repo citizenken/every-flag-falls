@@ -1,0 +1,10 @@
+[gd_scene format=4 uid="uid://cdjvr8d14e1cu"]
+
+[ext_resource type="TileSet" uid="uid://beih8dnfcg7il" path="res://map/assets/city_street_tileset.tres" id="1_djq7e"]
+[ext_resource type="Script" uid="uid://c63usybh45cq5" path="res://map/obstacles/car.gd" id="2_d5nte"]
+
+[node name="Car" type="TileMapLayer" unique_id=1012989001]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAABAAAAAAAAEAAQAAABEAAAAAAAIAAQAAABIAAAAAAAMAAQAAABMAAAABAAAAAQABABAAAAABAAEAAQABABEAAAABAAIAAQABABIAAAABAAMAAQABABMAAAACAAAAAQACABAAAAACAAEAAQACABEAAAACAAIAAQACABIAAAACAAMAAQACABMAAAA=")
+tile_set = ExtResource("1_djq7e")
+script = ExtResource("2_d5nte")

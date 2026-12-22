@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://n8x8iaqbeafw"]
+
+[ext_resource type="Script" uid="uid://d3a7daum31gmi" path="res://enemies/grunt.gd" id="1_1ydv4"]
+[ext_resource type="Texture2D" uid="uid://50ffta8yiuax" path="res://enemies/assets/bkspr01.png" id="1_7liby"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7liby"]
+size = Vector2(70, 53.5)
+
+[sub_resource type="Curve2D" id="Curve2D_1ydv4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 1
+
+[node name="Grunt" type="CharacterBody2D" unique_id=325143794]
+script = ExtResource("1_1ydv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=650321579]
+position = Vector2(12, -7.75)
+shape = SubResource("RectangleShape2D_7liby")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1175147476]
+position = Vector2(0, -8)
+rotation = 1.5707964
+texture = ExtResource("1_7liby")
+offset = Vector2(0, -20)
+region_enabled = true
+region_rect = Rect2(37, 420, 54, 87)
+
+[node name="HitScanLine" type="Path2D" parent="." unique_id=1131463555]
+position = Vector2(60, -3)
+curve = SubResource("Curve2D_1ydv4")
+
+[node name="HitScanRaycast" type="RayCast2D" parent="." unique_id=557309253]
+position = Vector2(60, -3)
+target_position = Vector2(50, 0)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=214237003]
+
+[node name="Timer" type="Timer" parent="." unique_id=1826143054]
+wait_time = 0.1
+one_shot = true

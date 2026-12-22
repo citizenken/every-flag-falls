@@ -37,6 +37,7 @@ enum State {
 	BLOCKED,
 	DISPATCHED_ATTACKING,
 	SWARM_ATTACKING,
+	DEAD
 }
 
 class ActionData extends RefCounted:
@@ -68,6 +69,8 @@ func update_position(delta: float):
 			pass
 		State.RETURNING:
 			move_returning(delta)
+		State.DEAD:
+			pass
 
 func start_return() -> void:
 	lane_depth = pow(randf(), context.depth_bias) * 0.3  # rejoin in the front rows, so there's no run through the crowd
@@ -79,7 +82,7 @@ func move_returning(delta: float) -> void:
 		state.swarm_width * lane,
 		state.target_y + goal_offset(lane, lane_depth, context, state)
 	)
-	position = position.move_toward(slot, context.dispatch_speed * speed_mult * delta)
+	position = position.move_toward(slot, context.return_speed * speed_mult * delta)
 	if position.distance_to(slot) < 4.0:
 		y_offset = position.y - state.target_y  # move_in_swarm continues from here, no jump
 		member_state = State.IN_SWARM

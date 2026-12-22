@@ -23,22 +23,21 @@ class Attackers extends RefCounted:
 func _ready() -> void:
 	visible_on_screen_notifier_2d = VisibleOnScreenNotifier2D.new()
 	add_child(visible_on_screen_notifier_2d)
-	visible_on_screen_notifier_2d.screen_entered.connect(ObstacleManager.register.bind(self))
+
+	if not Engine.is_editor_hint():
+		visible_on_screen_notifier_2d.screen_entered.connect(ObstacleManager.register.bind(self))
 
 	degrade_timer = Timer.new()
 	add_child(degrade_timer)
 	degrade_timer.timeout.connect(func():
-		print("finished")
 		take_damage())
 
 func _physics_process(_delta: float) -> void:
 	if degrade_timer and degrade_timer.is_stopped() and (attackers.dispatched + attackers.swarm) > 0:
-		print("started")
 		degrade_timer.start(degrade_time)
 
 func take_damage():
 	var damage = (attackers.dispatched * attacker_power["dispatched"] + attackers.swarm * attacker_power["swarm"])
-	print(damage)
 	hit_points -= damage
 
 	if hit_points <= 0:

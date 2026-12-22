@@ -1,11 +1,210 @@
 [gd_scene format=3 uid="uid://c32tr0l8rgyvn"]
 
-[ext_resource type="Script" uid="uid://bx6q1xsm5710a" path="res://bannerman/character_body_2d.gd" id="1_fhmbo"]
-[ext_resource type="Texture2D" uid="uid://xmq4fiknvsxw" path="res://icon.svg" id="2_k4m3q"]
+[ext_resource type="Script" uid="uid://bx6q1xsm5710a" path="res://bannerman/bannerman.gd" id="1_fhmbo"]
+[ext_resource type="Texture2D" uid="uid://c8vksspbam75h" path="res://bannerman/run_strip.png" id="2_fhmbo"]
+[ext_resource type="Texture2D" uid="uid://c8208ufc8besk" path="res://bannerman/run_strip_bannerman_outstretched.png" id="3_40q8x"]
+[ext_resource type="Shader" uid="uid://k6us7k4vk27b" path="res://bannerman/banner.gdshader" id="4_40q8x"]
+[ext_resource type="Texture2D" uid="uid://cmpwwurdiwl5u" path="res://bannerman/streamer_flag_base.png" id="5_40q8x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4m3q"]
+size = Vector2(64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmfqy"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40q8x"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcog5"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cvof"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xi3er"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2204"]
+atlas = ExtResource("2_fhmbo")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2b6m"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgiu0"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4iwj"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbjjy"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw5lg"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phhaw"]
+atlas = ExtResource("3_40q8x")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a2b6m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmfqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40q8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcog5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cvof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xi3er")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2204")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2b6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgiu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4iwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbjjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw5lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phhaw")
+}],
+"loop": 1,
+"name": &"run_banner",
+"speed": 8.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lmfqy"]
+shader = ExtResource("4_40q8x")
+shader_parameter/wind = 1.0
+shader_parameter/lean = 0.0
+shader_parameter/cloth_rows = 128.0
+shader_parameter/cloth_px = 16.0
+shader_parameter/min_length = 0.55
+shader_parameter/sway_px = 6.0
+shader_parameter/wave_freq = 9.0
+shader_parameter/wave_speed = 8.0
+shader_parameter/lean_px = 5.0
+shader_parameter/ramp_power = 0.75
+shader_parameter/drape = 0.1
+shader_parameter/twist_freq = 11.0
+shader_parameter/twist_speed = 9.6
+shader_parameter/twist_amount = 0.0570000027075
+shader_parameter/min_squeeze = 0.4
+shader_parameter/shade_amount = 0.15
+shader_parameter/band_rows = 2.0
+
+[sub_resource type="Animation" id="Animation_d3qej"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Banner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_in18w"]
+resource_name = "run"
+length = 0.75
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/Banner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Vector2(30.666668, -38.666664), Vector2(28, -52), Vector2(29.333334, -41.333332), Vector2(37.333336, -37.333336), Vector2(38.666668, -52), Vector2(32, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ro0l5"]
+_data = {
+&"RESET": SubResource("Animation_d3qej"),
+&"run": SubResource("Animation_in18w")
+}
 
 [node name="Bannerman" type="CharacterBody2D" unique_id=564661989]
 script = ExtResource("1_fhmbo")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1682776373]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_k4m3q")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=744747286]
+shape = SubResource("RectangleShape2D_k4m3q")
+
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=1755422917]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_a2b6m")
+animation = &"run_banner"
+
+[node name="Banner" type="Sprite2D" parent="Body" unique_id=402680767]
+material = SubResource("ShaderMaterial_lmfqy")
+texture = ExtResource("5_40q8x")
+offset = Vector2(0, 62)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=555062457]
+libraries/ = SubResource("AnimationLibrary_ro0l5")
+autoplay = &"run"

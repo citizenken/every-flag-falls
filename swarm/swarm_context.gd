@@ -21,3 +21,4 @@ extends Resource
 @export var dispatch_percentage: float = 0.2
 @export var dispatch_speed: float = 700.0          ## px/s toward the click, before per-member variation
 @export var dispatch_spread := Vector2(120.0, 80.0)  ## Half-size of the blob at the destination
+@export var return_speed := dispatch_speed * 0.8

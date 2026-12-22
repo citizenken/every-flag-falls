@@ -4,6 +4,7 @@ extends Node2D
 @export_group("Base")
 @export var context: SwarmContext
 @export var sw: float
+@export var path_map_layer: TileMapLayer
 
 @onready var multi_mesh_instance: MultiMeshInstance2D = $MultiMeshInstance2D
 @onready var front_maker: Marker2D = $FrontMaker
@@ -35,12 +36,22 @@ class Squad extends RefCounted:
 	func all_dispatched() -> bool:
 		return !members.any(func(m: SwarmMember): return m.member_state == SwarmMember.State.IN_SWARM)
 
+	func get_squad_positions(state: SwarmState) -> Vector3:
+		var min_width := state.swarm_width * lane_range.x
+		var max_width := state.swarm_width * lane_range.y
+		var squad_middle := lerpf(min_width, max_width, 0.5)
+		return Vector3(min_width, max_width, squad_middle)
+
 func _ready():
 	assert(context.swarm_count % context.group_count == 0, "Size doesn't divide evenly by group swarm_count")
 
 	state = SwarmState.new()
-	var world_rect: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
-	state.swarm_width = world_rect.size.x/2
+	#var world_rect: Rect2 = get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	var used_rect: Rect2i = path_map_layer.get_used_rect()
+	var tile_width: int = path_map_layer.tile_set.tile_size.x
+	var width_in_pixels: float = used_rect.size.x * tile_width
+
+	state.swarm_width = width_in_pixels/2
 
 	multi_mesh_instance.multimesh.instance_count = context.swarm_count
 
@@ -59,6 +70,7 @@ func _ready():
 		var swarm_member = SwarmMember.new(i, squad, context, state)
 		squad.members.append(swarm_member)
 		swarm_members.append(swarm_member)
+		#multi_mesh_instance.multimesh.set_instance_color(i, Color(1.0, 1.0, 1.0))
 		multi_mesh_instance.multimesh.set_instance_color(i, squad.color)
 		animate_member(swarm_member, SwarmMember.Action.RUN)
 		squad_index += 1
@@ -92,12 +104,26 @@ func _physics_process(delta: float) -> void:
 
 	state.time += delta
 
-	state.swarm_width = lerpf(state.swarm_width, context.swarm_width, 1.0 - exp(-6.0 * delta))
+	var target_width := get_swarm_width()
+
+	state.swarm_width = lerpf(state.swarm_width, target_width, 1.0 - exp(-1.0 * delta))
 	state.target_y -= context.speed * delta
 
 	for member in swarm_members:
 		member.update_position(delta)
 		multi_mesh_instance.multimesh.set_instance_transform_2d(member.id, Transform2D(0.0, member.position))
+
+		# I think this has to live here, since this is the node and member is not
+		if is_getting_hit(member.position):
+			member.member_state = SwarmMember.State.DEAD
+			# temp death logic
+			multi_mesh_instance.multimesh.set_instance_color(member.id, Color(1.0, 0.0, 0.0))
+			#var xform := multi_mesh_instance.multimesh.get_instance_transform_2d(member.id)
+			#xform.x = Vector2.ZERO
+			#xform.y = Vector2.ZERO
+			#multi_mesh_instance.multimesh.set_instance_transform_2d(member.id, xform)
+			continue
+
 		var obstacle = is_on_obstacle(member.position)
 		var s := member.member_state
 
@@ -119,7 +145,9 @@ func obstacle_destroyed(dispatched_attackers: Array[SwarmMember]):
 
 func _release(member: SwarmMember) -> void:
 	if member.attacking_obstacle != -1:
-		var idx: int = state.attacking_obstacles[member.attacking_obstacle].find(member)
+		var idx: int
+		if state.attacking_obstacles.has(member.attacking_obstacle):
+			idx = state.attacking_obstacles[member.attacking_obstacle].find(member)
 		state.attacking_obstacles[member.attacking_obstacle].pop_at(idx)
 
 	member.attacking_obstacle = -1
@@ -140,6 +168,17 @@ func is_on_obstacle(member_position: Vector2) -> Obstacle:
 			break
 
 	return obstacle
+
+func is_getting_hit(local_pos: Vector2) -> bool:
+	var global_pos := to_global(local_pos)
+
+	for i in ObstacleManager.visible_enemies:
+		var enemy := ObstacleManager.visible_enemies[i]
+		if enemy.is_hitting_position(global_pos):
+			var hit_probability := 0.5
+			return randf() < hit_probability
+
+	return false
 
 func animate_member(member: SwarmMember, action: SwarmMember.Action):
 	member.set_instance_action(action)
@@ -195,9 +234,7 @@ func get_closest_squad(click_pos: Vector2) -> Squad:
 	var closeset_squad: Squad
 
 	for s in squads:
-		var min_width := state.swarm_width * s.lane_range.x
-		var max_width := state.swarm_width * s.lane_range.y
-		var squad_middle := lerpf(min_width, max_width, 0.5)
+		var squad_middle := s.get_squad_positions(state).z
 		var dist_squared := Vector2(click_position.x, 0.0).distance_squared_to(Vector2(squad_middle, 0.0))
 
 		if s.all_dispatched():
@@ -212,3 +249,17 @@ func get_closest_squad(click_pos: Vector2) -> Squad:
 		return null
 
 	return closeset_squad
+
+func get_swarm_width() -> float:
+	var local_pos: Vector2 = path_map_layer.to_local(front_maker.global_position)
+	# 2. Convert local pixel position into integer tile grid coordinates
+	var cell_coords: Vector2i = path_map_layer.local_to_map(local_pos)
+	# 3. Any source ID other than -1 means a tile is placed in that cell
+	#print(path_map_layer.get_cell_source_id(cell_coords))
+
+	var row_cells: Array[Vector2i] = []
+	for cell in path_map_layer.get_used_cells():
+		if cell.x == cell_coords.x:
+			row_cells.append(cell)
+
+	return row_cells.size() * path_map_layer.tile_set.tile_size.x

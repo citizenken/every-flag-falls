@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bxxoqd4rmlk52"]
 
-[ext_resource type="Texture2D" uid="uid://0ax7gl3qabr3" path="res://map/assets/terrain_barriers.png" id="1_bj0no"]
-[ext_resource type="Script" uid="uid://ilr0t0jug8ul" path="res://map/barriers/barrier.gd" id="1_h1amn"]
+[ext_resource type="Texture2D" uid="uid://0ax7gl3qabr3" path="res://map/assets/terrain_barriers.png" id="1_j305h"]
+[ext_resource type="Script" uid="uid://ilr0t0jug8ul" path="res://map/obstacles/barrier.gd" id="2_rc523"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bj0no"]
 tile_data = PackedInt32Array(0, 131072, 21, 65536, 131072, 22, 1, 196608, 21, 65537, 196608, 22, 2, 131072, 21, 65538, 131072, 22)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5m4qj"]
-texture = ExtResource("1_bj0no")
+texture = ExtResource("1_j305h")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -664,12 +664,14 @@ texture_region_size = Vector2i(32, 32)
 0:21/0 = 0
 0:21/0/terrain_set = 0
 0:21/0/terrain = 0
+0:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.133642, -7.886112, 16, -8.061359, 16, 16, -5.082161, 16)
 0:21/0/terrains_peering_bit/right_side = 0
 0:21/0/terrains_peering_bit/bottom_right_corner = 0
 0:21/0/terrains_peering_bit/bottom_side = 0
 1:21/0 = 0
 1:21/0/terrain_set = 0
 1:21/0/terrain = 0
+1:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -7.535618, 16, -7.3603706, 16, 16, -16, 16)
 1:21/0/terrains_peering_bit/right_side = 0
 1:21/0/terrains_peering_bit/bottom_right_corner = 0
 1:21/0/terrains_peering_bit/bottom_side = 0
@@ -678,6 +680,7 @@ texture_region_size = Vector2i(32, 32)
 2:21/0 = 0
 2:21/0/terrain_set = 0
 2:21/0/terrain = 0
+2:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -7.535618, 16, -7.3603706, 16, 16, -16, 16)
 2:21/0/terrains_peering_bit/right_side = 0
 2:21/0/terrains_peering_bit/bottom_right_corner = 0
 2:21/0/terrains_peering_bit/bottom_side = 0
@@ -686,6 +689,7 @@ texture_region_size = Vector2i(32, 32)
 3:21/0 = 0
 3:21/0/terrain_set = 0
 3:21/0/terrain = 0
+3:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -7.535618, 16, -7.3603706, 16, 16, -16, 16)
 3:21/0/terrains_peering_bit/right_side = 0
 3:21/0/terrains_peering_bit/bottom_right_corner = 0
 3:21/0/terrains_peering_bit/bottom_side = 0
@@ -716,12 +720,14 @@ texture_region_size = Vector2i(32, 32)
 0:22/0 = 0
 0:22/0/terrain_set = 0
 0:22/0/terrain = 0
+0:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.257408, -16, 16, -16, 16, 6.3088913, 16, 6.6593857, -5.958395, 7.00988)
 0:22/0/terrains_peering_bit/right_side = 0
 0:22/0/terrains_peering_bit/top_side = 0
 0:22/0/terrains_peering_bit/top_right_corner = 0
 1:22/0 = 0
 1:22/0/terrain_set = 0
 1:22/0/terrain = 0
+1:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 7.710861, -16, 7.710861)
 1:22/0/terrains_peering_bit/right_side = 0
 1:22/0/terrains_peering_bit/left_side = 0
 1:22/0/terrains_peering_bit/top_left_corner = 0
@@ -730,6 +736,7 @@ texture_region_size = Vector2i(32, 32)
 2:22/0 = 0
 2:22/0/terrain_set = 0
 2:22/0/terrain = 0
+2:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 7.710861, -16, 7.710861)
 2:22/0/terrains_peering_bit/right_side = 0
 2:22/0/terrains_peering_bit/left_side = 0
 2:22/0/terrains_peering_bit/top_left_corner = 0
@@ -738,6 +745,7 @@ texture_region_size = Vector2i(32, 32)
 3:22/0 = 0
 3:22/0/terrain_set = 0
 3:22/0/terrain = 0
+3:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 7.710861, -16, 7.710861)
 3:22/0/terrains_peering_bit/right_side = 0
 3:22/0/terrains_peering_bit/left_side = 0
 3:22/0/terrains_peering_bit/top_left_corner = 0
@@ -973,18 +981,21 @@ texture_region_size = Vector2i(32, 32)
 4:21/0 = 0
 4:21/0/terrain_set = 0
 4:21/0/terrain = 0
+4:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -7.3603706, 4.9069138, -7.3603706, 5.958397, 16, -16, 16)
 4:21/0/terrains_peering_bit/bottom_side = 0
 4:21/0/terrains_peering_bit/bottom_left_corner = 0
 4:21/0/terrains_peering_bit/left_side = 0
 4:22/0 = 0
 4:22/0/terrain_set = 0
 4:22/0/terrain = 0
+4:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 5.257408, -16, 5.6079025, 7.710865, -16, 7.1851234)
 4:22/0/terrains_peering_bit/left_side = 0
 4:22/0/terrains_peering_bit/top_left_corner = 0
 4:22/0/terrains_peering_bit/top_side = 0
 
 [sub_resource type="TileSet" id="TileSet_h1amn"]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 3
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "barrier"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
@@ -994,9 +1005,10 @@ sources/0 = SubResource("TileSetAtlasSource_5m4qj")
 pattern_0 = SubResource("TileMapPattern_bj0no")
 
 [node name="Barrier" type="TileMapLayer" unique_id=1943461133]
+scale = Vector2(1.25, 1.25)
 tile_map_data = PackedByteArray(0, 0, 1, 0, 1, 0, 0, 0, 4, 0, 22, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0)
 tile_set = SubResource("TileSet_h1amn")
-script = ExtResource("1_h1amn")
+script = ExtResource("2_rc523")
 degrade_time = 0.2
 attacker_power = Dictionary[String, float]({
 "dispatched": 2.0,

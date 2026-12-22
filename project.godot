@@ -32,6 +32,10 @@ movie_writer/movie_file="/Users/ken/video_games/clips/revolution/latest_clip.avi
 
 enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
+[global_group]
+
+swarm_manager=""
+
 [gui]
 
 common/auto_focus_strategy=1
@@ -169,6 +173,11 @@ dispatch={
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
+
+[layer_names]
+
+2d_physics/layer_1="obstacles"
+2d_physics/layer_2="bannerman"
 
 [physics]
 

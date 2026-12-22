@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b8bfku12d35au"]
 
-[ext_resource type="Texture2D" uid="uid://0ax7gl3qabr3" path="res://map/assets/terrain_barriers.png" id="1_b8t4g"]
-[ext_resource type="Script" uid="uid://cw8wmk1ibsucl" path="res://map/barriers/wall.gd" id="1_f3chj"]
+[ext_resource type="Texture2D" uid="uid://0ax7gl3qabr3" path="res://map/assets/terrain_barriers.png" id="1_u2lpt"]
+[ext_resource type="Script" uid="uid://cw8wmk1ibsucl" path="res://map/obstacles/wall.gd" id="2_16uen"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swt00"]
-texture = ExtResource("1_b8t4g")
+texture = ExtResource("1_u2lpt")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -922,4 +922,4 @@ sources/0 = SubResource("TileSetAtlasSource_swt00")
 
 [node name="Wall" type="TileMapLayer" unique_id=283654738]
 tile_set = SubResource("TileSet_b8t4g")
-script = ExtResource("1_f3chj")
+script = ExtResource("2_16uen")

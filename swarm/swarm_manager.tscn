@@ -17,10 +17,11 @@ script = ExtResource("2_s5jgx")
 swarm_count = 2000
 speed = 200.0
 group_count = 5
-swarm_width = 1250.0
+depth_bias = 1.4
 max_depth = 500.0
 noise = SubResource("NoiseTexture2D_sws46")
 dispatch_speed = 1000.0
+return_speed = null
 metadata/_custom_type_script = "uid://qq6kyf1eyycr"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5d01e"]
@@ -298,7 +299,7 @@ texture = ExtResource("3_x765m")
 [sub_resource type="TileSet" id="TileSet_hoksb"]
 sources/0 = SubResource("TileSetAtlasSource_sws46")
 
-[node name="SwarmManager" type="Node2D" unique_id=2002810336]
+[node name="SwarmManager" type="Node2D" unique_id=2002810336 groups=["swarm_manager"]]
 script = ExtResource("1_r4qaj")
 context = SubResource("Resource_x765m")
 sw = 600.0
@@ -315,7 +316,6 @@ tile_map_data = PackedByteArray("AAAAAAj9AAAIAAgAAAABAAj9AAAJAAgAAAACAAj9AAAKAAg
 tile_set = SubResource("TileSet_hoksb")
 
 [node name="Debug" type="Node2D" parent="." unique_id=1563175216]
-visible = false
 script = ExtResource("6_gvqn1")
 
 [node name="DispatchTimer" type="Timer" parent="." unique_id=1152201454]
