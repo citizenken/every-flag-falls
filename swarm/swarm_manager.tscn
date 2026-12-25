@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://dfotgipci6k5s" path="res://swarm/swarm_manager.gd" id="1_r4qaj"]
 [ext_resource type="Script" uid="uid://qq6kyf1eyycr" path="res://swarm/swarm_context.gd" id="2_s5jgx"]
 [ext_resource type="Texture2D" uid="uid://bmkknmcx1enwf" path="res://Pixel Art Top Down - Basic v1.2.3/Texture/TX Tileset Grass.png" id="3_x765m"]
+[ext_resource type="CompressedTexture2DArray" uid="uid://c8m5v8xv0rckj" path="res://swarm/swarm_animations.png" id="4_dhn7r"]
 [ext_resource type="Shader" uid="uid://c45116r6mwpav" path="res://swarm/swarm_manager.gdshader" id="5_hoksb"]
 [ext_resource type="Script" uid="uid://cawgckj7nna5o" path="res://swarm/debug.gd" id="6_gvqn1"]
-[ext_resource type="CompressedTexture2DArray" uid="uid://d32qheaek1pru" path="res://swarm/run_strip.png" id="6_sws46"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="7_dhn7r"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="8_yeawr"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="9_bngi3"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_hoksb"]
 
@@ -15,18 +18,18 @@ noise = SubResource("FastNoiseLite_hoksb")
 [sub_resource type="Resource" id="Resource_x765m"]
 script = ExtResource("2_s5jgx")
 swarm_count = 2000
-speed = 200.0
 group_count = 5
 depth_bias = 1.4
 max_depth = 500.0
 noise = SubResource("NoiseTexture2D_sws46")
+dispatch_percentage = 0.1
 dispatch_speed = 1000.0
 return_speed = null
 metadata/_custom_type_script = "uid://qq6kyf1eyycr"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5d01e"]
 shader = ExtResource("5_hoksb")
-shader_parameter/action_textures = ExtResource("6_sws46")
+shader_parameter/action_textures = ExtResource("4_dhn7r")
 shader_parameter/default_fps = 8.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_s5jgx"]
@@ -299,10 +302,13 @@ texture = ExtResource("3_x765m")
 [sub_resource type="TileSet" id="TileSet_hoksb"]
 sources/0 = SubResource("TileSetAtlasSource_sws46")
 
-[node name="SwarmManager" type="Node2D" unique_id=2002810336 groups=["swarm_manager"]]
+[sub_resource type="Resource" id="Resource_453my"]
+script = ExtResource("9_bngi3")
+
+[node name="SwarmManager" type="Node2D" unique_id=2002810336 node_paths=PackedStringArray("path_map_layer") groups=["swarm_manager"]]
 script = ExtResource("1_r4qaj")
 context = SubResource("Resource_x765m")
-sw = 600.0
+path_map_layer = NodePath("TileMapLayer")
 metadata/_custom_type_script = "uid://dfotgipci6k5s"
 
 [node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="." unique_id=1570726204]
@@ -321,3 +327,21 @@ script = ExtResource("6_gvqn1")
 [node name="DispatchTimer" type="Timer" parent="." unique_id=1152201454]
 
 [node name="FrontMaker" type="Marker2D" parent="." unique_id=1249374430]
+visible = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1062930184]
+visible = false
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=19876032]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("7_dhn7r")
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=566448388 node_paths=PackedStringArray("follow_target")]
+visible = false
+top_level = true
+script = ExtResource("8_yeawr")
+follow_mode = 2
+follow_target = NodePath("../FrontMaker")
+tween_resource = SubResource("Resource_453my")

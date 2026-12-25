@@ -1,19 +1,35 @@
 [gd_scene format=3 uid="uid://n8x8iaqbeafw"]
 
-[ext_resource type="Script" uid="uid://d3a7daum31gmi" path="res://enemies/grunt.gd" id="1_1ydv4"]
+[ext_resource type="Script" uid="uid://d3a7daum31gmi" path="res://enemies/enemy.gd" id="1_1ydv4"]
 [ext_resource type="Texture2D" uid="uid://50ffta8yiuax" path="res://enemies/assets/bkspr01.png" id="1_7liby"]
+[ext_resource type="Shader" uid="uid://bsfn3u2bwt28r" path="res://enemies/gunfire.gdshader" id="3_nawkf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7liby"]
 size = Vector2(70, 53.5)
 
-[sub_resource type="Curve2D" id="Curve2D_1ydv4"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0)
-}
-point_count = 1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4c57u"]
+shader = ExtResource("3_nawkf")
+shader_parameter/bullet_color = Color(1, 0.8, 0.2, 1)
+shader_parameter/glow_strength = 2.5
+shader_parameter/speed = 3.0
+shader_parameter/tail_length = 0.2
+shader_parameter/edge_softness = 0.25
+shader_parameter/loop = false
+shader_parameter/progress = 0.0
 
-[node name="Grunt" type="CharacterBody2D" unique_id=325143794]
+[sub_resource type="Gradient" id="Gradient_nawkf"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nawkf"]
+gradient = SubResource("Gradient_nawkf")
+
+[node name="Sweeper" type="CharacterBody2D" unique_id=325143794]
 script = ExtResource("1_1ydv4")
+sweep_speed = null
+cooldown = null
+squad_from = null
+squad_to = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=650321579]
 position = Vector2(12, -7.75)
@@ -27,15 +43,19 @@ offset = Vector2(0, -20)
 region_enabled = true
 region_rect = Rect2(37, 420, 54, 87)
 
-[node name="HitScanLine" type="Path2D" parent="." unique_id=1131463555]
+[node name="HitScanLine" type="Line2D" parent="." unique_id=2071724119]
+material = SubResource("ShaderMaterial_4c57u")
 position = Vector2(60, -3)
-curve = SubResource("Curve2D_1ydv4")
+points = PackedVector2Array(0, 0)
+texture = SubResource("GradientTexture1D_nawkf")
+texture_mode = 2
 
 [node name="HitScanRaycast" type="RayCast2D" parent="." unique_id=557309253]
 position = Vector2(60, -3)
 target_position = Vector2(50, 0)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=214237003]
+rect = Rect2(-22, -35, 69, 54)
 
 [node name="Timer" type="Timer" parent="." unique_id=1826143054]
 wait_time = 0.1

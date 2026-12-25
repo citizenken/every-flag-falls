@@ -2,7 +2,7 @@ class_name SwarmContext
 extends Resource
 
 @export var swarm_count: int = 10
-@export var speed: float = 1000
+@export var speed: float = 200
 @export var target_y: float = -1.0
 @export var group_count: int
 @export var swarm_width: float

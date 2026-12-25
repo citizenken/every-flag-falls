@@ -15,17 +15,26 @@ var context: SwarmContext
 var state: SwarmManager.SwarmState
 var action_data: ActionData
 var squad: SwarmManager.Squad
-var member_state: State
-var dispatch_position: Vector2
+var member_state: State:
+	set(val):
+		if member_state == State.DEAD:
+			print("somehow not dead")
+			print("new state: ", State.find_key(val))
+		member_state = val
+
 var dispatch_target: Vector2
 var speed_mult: float = 1.0
 var attacking_obstacle: int = -1
+var hp: float = 1.0
+var dispatch_point: SwarmManager.DispatchPoint
 
-enum Action { RUN = 0, IDLE = 1, ATTACK = 2, JUMP = 3 }
+# Action row
+enum Action { RUN = 0, DEAD = 1, ATTACK = 2, JUMP = 3}
 
 const ACTION_FRAMES := {
 	#Action.IDLE: 4,
 	Action.RUN: 6,
+	Action.DEAD: 1
 	#Action.ATTACK: 5,
 	#Action.JUMP: 3, # Added new row at bottom of sheet -> increment Import Vertical to 4
 }
@@ -36,15 +45,18 @@ enum State {
 	RETURNING,
 	BLOCKED,
 	DISPATCHED_ATTACKING,
+	DISPATCHED_REACHED,
 	SWARM_ATTACKING,
 	DEAD
 }
 
 class ActionData extends RefCounted:
+	var action: Action
 	var layer: float
 	var frames: float
 	var phase: float
 	var speed: float
+	var animated: bool
 
 func _init(_id: int, _squad: SwarmManager.Squad, _context: SwarmContext, _state: SwarmManager.SwarmState):
 	id = _id
@@ -60,6 +72,9 @@ func _init(_id: int, _squad: SwarmManager.Squad, _context: SwarmContext, _state:
 	speed_mult = randf_range(0.85, 1.15)  # so the squad doesn't move in lockstep
 
 func update_position(delta: float):
+	# Default action, only overwrite based on state
+	var action: Action = Action.RUN
+
 	match member_state:
 		State.IN_SWARM:
 			move_in_swarm(delta)
@@ -70,10 +85,16 @@ func update_position(delta: float):
 		State.RETURNING:
 			move_returning(delta)
 		State.DEAD:
-			pass
+			action = Action.DEAD
+		#State.DISPATCHED_ATTACKING:
+		#	print("now we're attacking")
+
+	set_instance_action(action)
 
 func start_return() -> void:
 	lane_depth = pow(randf(), context.depth_bias) * 0.3  # rejoin in the front rows, so there's no run through the crowd
+	if dispatch_point:
+		dispatch_point = null
 	member_state = State.RETURNING
 
 func move_returning(delta: float) -> void:
@@ -107,8 +128,16 @@ func move_in_swarm(delta: float):
 func move_dispatched(delta: float):
 	position = position.move_toward(dispatch_target, context.dispatch_speed * speed_mult * delta)
 
+	if position.distance_to(dispatch_target) <= 50:
+		member_state = State.DISPATCHED_REACHED
+
 func set_instance_action(action: Action, desync := true, speed := 1.0):
+	# Already set and animated the passed action
+	if action_data and action_data.action == action and action_data.animated:
+		return
+
 	action_data = ActionData.new()
+	action_data.action = action
 	action_data.layer = float(action * COLUMNS_PER_ROW) # Row 0 -> 0, Row 1 -> 6, Row 2 -> 12
 	action_data.frames = float(ACTION_FRAMES[action])
 	action_data.phase = randf() * 10.0 if desync else -(Time.get_ticks_msec() / 1000.0)
@@ -125,6 +154,11 @@ func dispatch(_dispatch_position: Vector2):
 	dispatch_target = _dispatch_position + offset
 	member_state = State.DISPATCHED
 
+func take_damage(damage: float):
+	hp -= damage
+
+	if hp <= 0.0:
+		member_state = State.DEAD
 
 static func goal_offset(lane: float, lane_depth: float, context: SwarmContext, state: SwarmManager.SwarmState) -> float:
 	var broad: float = context.noise.noise.get_noise_2d(lane * 1.5, state.time * 0.4) * context.front_broad
